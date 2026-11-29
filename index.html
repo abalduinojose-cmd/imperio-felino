@@ -530,7 +530,7 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;text-wrap:balance;marg
 </style>
 </head>
 <body>
-<a class="skip" href="#black-friday">Pular para os produtos</a>
+<a class="skip" href="#secoes">Pular para os produtos</a>
 <div class="wrap">
 
   <div class="intro">
@@ -554,7 +554,7 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;text-wrap:balance;marg
   <section class="offers" id="grupo" aria-labelledby="grupo-titulo">
     <div class="offers-copy">
       <h2 id="grupo-titulo" class="g-title">Ofertas para gatos <em>no seu WhatsApp</em></h2>
-      <p class="lead">Ofertas e cupons da Shopee e do Mercado Livre chegam <b>primeiro no grupo</b>, inclusive os da Black Friday.</p>
+      <p class="lead">Ofertas e cupons da Shopee e do Mercado Livre chegam <b>primeiro no grupo</b>, inclusive os de Natal.</p>
       <div class="g-hoje" id="g-hoje" hidden></div>
       <div class="actions">
         <a class="btn btn-cta" id="btn-grupo" href="#grupo"><span class="cta-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.7-1.2-1.5-1.4-1.7-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.5c0-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg></span><span class="cta-txt"><b>Entrar no grupo</b><small>do WhatsApp · é grátis</small></span><span class="cta-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
@@ -563,15 +563,6 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;text-wrap:balance;marg
     </div>
   </section>
   </div>
-
-  <section class="section bf" id="black-friday" aria-labelledby="bf-titulo">
-    <div class="bf-head">
-      <h2 id="bf-titulo"><span>Black</span> Friday</h2>
-      <p class="lead">Os 8 produtos do site com o maior desconto agora.</p>
-    </div>
-    <div class="bf-grid" id="bf-grid"></div>
-    <p class="bf-note">Preços conferidos em <span id="bf-data"></span>. Na loja eles podem mudar a qualquer momento.</p>
-  </section>
 
   <section class="section insta" id="viu-no-instagram" aria-labelledby="insta-titulo">
     <div class="insta-head">
@@ -671,7 +662,8 @@ var CUPONS_URL = "https://s.shopee.com.br/4LKLKouPdG";
 // ===== Cupons =====
 // Os cupons da Shopee mudam todo dia. "ate" é o fim da validade; depois disso o cupom some sozinho do site.
 var CUPONS = [
-  { valor:"50% OFF",    regra:"Compras acima de R$ 10, desconto de até R$ 50", onde:"Produtos de Natal selecionados", ate:"2026-11-27T23:59:00-03:00" }
+  { valor:"50% OFF",    regra:"Sem valor mínimo, desconto de até R$ 50", onde:"Cartinhas de Natal, produtos selecionados", ate:"2026-11-30T23:59:00-03:00" },
+  { valor:"10% OFF",    regra:"Sem valor mínimo, desconto de até R$ 10", onde:"Todas as lojas", ate:"2026-11-29T23:59:00-03:00" }
 ];
 
 // ===== Seções =====
@@ -760,7 +752,7 @@ var IG_SEGUIDORES = "210 mil";
 //   esgotado: true quando a loja estiver sem estoque (o card fica marcado como esgotado)
 //   estrelas: nota de 0 a 5   avaliacoes: ex. "3,5 mil"   vendidos: ex. "10 mil"
 //   parcelas: { n: 12, valor: 7.36 }  (máximo de parcelas no cartão, como a Shopee mostra)
-var PRECOS_EM = "21/11/2026";
+var PRECOS_EM = "29/11/2026";
 var PRODUTOS = [
   // ----- Mais procurados do mês (6 primeiros) -----
   { img:"img/p12.jpg", nome:"Dispensador de água automático para gatos",                       cat:"bebedouros", link:"https://s.shopee.com.br/5foOQ6Ipn4", preco:34.69,  de:50.86,  desc:32, aPartir:true, frete:"cupom", estrelas:4.4, avaliacoes:"14", vendidos:"141", parcelas:{n:6, valor:6.47} },
@@ -778,12 +770,12 @@ var PRODUTOS = [
   { img:"img/p05.jpg", nome:"Relógio criativo Jokercat gato e rato, minimalista unissex",      cat:"fofura",      de:1481.91, desc:73, link:"https://s.shopee.com.br/9pePx7nQX8", preco:393.45, frete:"cupom", estrelas:5.0, avaliacoes:"2", vendidos:"12" },
   { img:"img/p06.jpg", nome:"Fonte automática para gatos",                                     cat:"bebedouros", link:"https://s.shopee.com.br/9KhYlVvrPM", preco:49.90,  de:100.00, desc:50, frete:"cupom", estrelas:4.9, avaliacoes:"3,5 mil", vendidos:"8 mil+",  parcelas:{n:9,  valor:6.31} },
   { img:"img/p07.jpg", nome:"Luvas umedecidas descartáveis para higiene a seco",               cat:"higiene",     link:"https://s.shopee.com.br/6AkhfmvD0o", preco:14.10,  de:59.90,  desc:76, aPartir:true, frete:"cupom", estrelas:4.9, avaliacoes:"126", vendidos:"403" },
-  { img:"img/p08.jpg", nome:"Fantasia de gato esqueleto de dinossauro",                        cat:"fofura",      link:"https://s.shopee.com.br/4AziytB2zy", preco:78.74,  de:147.96, desc:47, aPartir:true, frete:"cupom", vendidos:"3" },
-  { img:"img/p47.jpg", nome:"Ração Golden Special para gatos castrados, 10 kg",                 cat:"racao", link:"https://s.shopee.com.br/3LRoDXGR5K", preco:137.90, desc:8, de:150.00, nota:"no Pix", frete:"cupom", estrelas:4.9, avaliacoes:"11,9 mil", vendidos:"20 mil+" },
+  { img:"img/p08.jpg", nome:"Fantasia de gato esqueleto de dinossauro",                        cat:"fofura",      link:"https://s.shopee.com.br/4AziytB2zy", preco:78.37,  de:147.96, desc:47, aPartir:true, frete:"cupom", vendidos:"3" },
+  { img:"img/p47.jpg", nome:"Ração Golden Special para gatos castrados, 10 kg",                 cat:"racao", link:"https://s.shopee.com.br/3LRoDXGR5K", preco:134.00, desc:11, de:150.00, nota:"no Pix", frete:"cupom", estrelas:4.9, avaliacoes:"11,9 mil", vendidos:"20 mil+" },
   { img:"img/p48.jpg", nome:"Ração Fórmula Natural Life gatos castrados salmão, 15 kg",         cat:"racao", link:"https://s.shopee.com.br/4VdlbgBzib", preco:311.12, de:620.00, desc:50, nota:"no Pix", frete:"cupom", estrelas:5.0, avaliacoes:"7", vendidos:"28" },
   { img:"img/p09.jpg", nome:"Ração Fórmula Natural Fresh Meat para gatos, 10 kg",              cat:"racao", link:"https://s.shopee.com.br/1gIYPP1ptI", preco:355.99, frete:"cupom", estrelas:5.0, avaliacoes:"217", vendidos:"514" },
   // Rações e sachês (links do painel com sub_id site-racao, 22/10)
-  { img:"img/p56.jpg", nome:"Ração Quatree Gourmet gatos adultos, 10,1 kg",                    cat:"racao",       link:"https://s.shopee.com.br/4qGc2T4euK", preco:114.97, aPartir:true, de:209.90, desc:45, frete:"cupom", estrelas:4.9, avaliacoes:"7,8 mil", vendidos:"10 mil+" },
+  { img:"img/p56.jpg", nome:"Ração Quatree Gourmet gatos adultos, 10,1 kg",                    cat:"racao",       link:"https://s.shopee.com.br/4qGc2T4euK", preco:114.99, aPartir:true, de:209.90, desc:45, frete:"cupom", estrelas:4.9, avaliacoes:"7,8 mil", vendidos:"10 mil+" },
   { img:"img/p60.jpg", nome:"Ração Mia Cat Premium filhotes e adultos, 10 kg",                 cat:"racao",       link:"https://s.shopee.com.br/2qVXenCGy0", preco:65.85,  de:99.99,  desc:34, nota:"com cupom", frete:"cupom", estrelas:4.9, avaliacoes:"7 mil", vendidos:"10 mil+" },
   { img:"img/p57.jpg", nome:"Ração GranPlus Choice gatos adultos frango e carne, 10,1 kg",     cat:"racao",       link:"https://s.shopee.com.br/4fxBqA5IFJ", preco:126.90, de:169.90, desc:25, frete:"cupom", estrelas:4.9, avaliacoes:"6,3 mil", vendidos:"10 mil+" },
   { img:"img/p58.jpg", nome:"Ração Special Cat gatos castrados, 10,1 kg",                      cat:"racao",       link:"https://s.shopee.com.br/5AtSR53OEQ", preco:230.00, frete:"cupom", estrelas:4.9, avaliacoes:"2,1 mil", vendidos:"3 mil+" },
@@ -794,16 +786,16 @@ var PRODUTOS = [
   { img:"img/p59.jpg", nome:"Ração Quatree Supreme castrados frango e batata-doce, 10 kg",     cat:"racao",       link:"https://s.shopee.com.br/50a2Em41ZP", preco:199.90, de:259.90, desc:23, frete:"cupom", estrelas:4.9, avaliacoes:"1,7 mil", vendidos:"3 mil+" },
   { img:"img/p65.jpg", nome:"Ração Kin Premium gatos castrados, 10,1 kg",                      cat:"racao",       link:"https://s.shopee.com.br/AKbYaa9uZr", preco:67.99,  de:140.00, desc:51, frete:"cupom", estrelas:4.9, avaliacoes:"298", vendidos:"706" },
   { img:"img/p94.jpg", nome:"Ração BemStar gatos castrados, 10,1 kg", cat:"racao", link:"https://s.shopee.com.br/LoYvpGT8A", preco:73.90, aPartir:true, de:155.99, desc:53, estrelas:4.9, avaliacoes:"1,5 mil", vendidos:"2 mil" },
-  { img:"img/p95.jpg", nome:"Ração Origens Class gatos castrados salmão e frango, 10,1 kg", cat:"racao", link:"https://s.shopee.com.br/W7z88FpnD", preco:141.25, de:422.50, desc:67, estrelas:4.9, avaliacoes:"181", vendidos:"375", parcelas:{n:12, valor:13.71}},
+  { img:"img/p95.jpg", nome:"Ração Origens Class gatos castrados salmão e frango, 10,1 kg", cat:"racao", link:"https://s.shopee.com.br/W7z88FpnD", preco:141.23, de:422.50, desc:67, estrelas:4.9, avaliacoes:"181", vendidos:"375", parcelas:{n:12, valor:13.71}},
   { img:"img/p96.jpg", nome:"Ração Quatree Select gatos castrados frango e arroz, 10 kg", cat:"racao", link:"https://s.shopee.com.br/AUvL2VdlVA", preco:145.05, de:273.31, desc:47, estrelas:5.0, avaliacoes:"389", vendidos:"676", parcelas:{n:12, valor:14.07}},
-  { img:"img/p97.jpg", nome:"Ração Quatree Gourmet gatos filhotes carne e leite, 10 kg", cat:"racao", link:"https://s.shopee.com.br/AKbuqCeOq9", preco:130.99, de:233.31, desc:44, estrelas:4.9, avaliacoes:"243", vendidos:"536" },
+  { img:"img/p97.jpg", nome:"Ração Quatree Gourmet gatos filhotes carne e leite, 10 kg", cat:"racao", link:"https://s.shopee.com.br/AKbuqCeOq9", preco:131.29, de:233.31, desc:44, estrelas:4.9, avaliacoes:"243", vendidos:"536" },
   { img:"img/p98.jpg", nome:"Ração Quatree Gourmet gatos castrados Delícias do Mar, 10 kg", cat:"racao", link:"https://s.shopee.com.br/AAIUdtf2B8", preco:133.97, de:244.98, desc:45, estrelas:5.0, avaliacoes:"401", vendidos:"755" },
   { img:"img/p67.jpg", nome:"Sachê Whiskas 85 g, leve 20 (16 + 4 grátis)",                     cat:"racao",       link:"https://s.shopee.com.br/9pfHzfXx3k", preco:53.90, desc:32, de:78.90, frete:"cupom", estrelas:5.0, avaliacoes:"10,3 mil", vendidos:"20 mil+", parcelas:{n:11, valor:5.87}},
-  { img:"img/p66.jpg", nome:"Sachê Friskies 85 g, kit com 15",                                 cat:"racao",       link:"https://s.shopee.com.br/9zyiByXJil", preco:42.50, desc:13, de:48.90, aPartir:true, frete:"cupom", estrelas:4.9, avaliacoes:"8,4 mil", vendidos:"10 mil+" },
+  { img:"img/p66.jpg", nome:"Sachê Friskies 85 g, kit com 15",                                 cat:"racao",       link:"https://s.shopee.com.br/9zyiByXJil", preco:42.90, desc:12, de:48.90, frete:"cupom", estrelas:4.9, avaliacoes:"8,4 mil", vendidos:"10 mil+" },
   { img:"img/p68.jpg", nome:"Sachê GranPlus Gourmet 85 g, display com 18",                     cat:"racao",       link:"https://s.shopee.com.br/9fLrnMYaOj", preco:47.90,  de:69.90,  desc:31, frete:"cupom", estrelas:5.0, avaliacoes:"6,2 mil", vendidos:"10 mil+", parcelas:{n:9, valor:6.06}},
   { img:"img/p100.jpg", nome:"Petisco purê Churu Inaba, vários sabores", cat:"racao", link:"https://s.shopee.com.br/2Vt3VrFo9J", preco:25.89, aPartir:true, de:69.90, desc:63, estrelas:5.0, avaliacoes:"1,6 mil", vendidos:"4 mil" },
   { img:"img/p10.jpg", nome:"Cápsula de armazenamento de pelos de gato",                       cat:"higiene",     link:"https://s.shopee.com.br/2BEVwopCaM", preco:3.96, aPartir:true,   de:8.10,   desc:51, relampago:true, freteMin:10, estrelas:4.9, avaliacoes:"1,9 mil", vendidos:"10 mil+" },
-  { img:"img/p11.jpg", nome:"Areia higiênica Katbom granulado capim-limão, 6 kg",              cat:"higiene",     link:"https://s.shopee.com.br/5VVGyHMl8w", preco:56.18,  de:81.90,  desc:31, freteMin:80, estrelas:5.0, avaliacoes:"2,7 mil", vendidos:"6 mil+", parcelas:{n:12, valor:6.10}, esgotado:true },
+  { img:"img/p11.jpg", nome:"Areia higiênica Katbom granulado capim-limão, 6 kg",              cat:"higiene",     link:"https://s.shopee.com.br/5VVGyHMl8w", preco:62.90,  de:81.90,  desc:23, freteMin:80, estrelas:5.0, avaliacoes:"2,7 mil", vendidos:"6 mil+", parcelas:{n:12, valor:6.10}, esgotado:true },
   { img:"img/p13.jpg", nome:"Arranhador adesivo design gato em carpete premium",               cat:"casa",        link:"https://s.shopee.com.br/9V12L28byo", preco:14.99,  de:49.99,  desc:70, aPartir:true, frete:"cupom", estrelas:4.8, avaliacoes:"1,3 mil", vendidos:"3 mil+" },
   { img:"img/p14.jpg", nome:"Túnel dobrável em T com 3 saídas e janela",                       cat:"brinquedos",  link:"https://s.shopee.com.br/8AVbPdITZ5", preco:27.30,  de:33.80,  desc:19, aPartir:true, frete:"cupom", estrelas:4.9, avaliacoes:"2,5 mil", vendidos:"5 mil+", parcelas:{n:5, valor:6.11} },
   { img:"img/p15.jpg", nome:"Túnel mola interativo dobrável e flexível",                       cat:"brinquedos",  link:"https://s.shopee.com.br/2VrEf305gV", preco:22.99,  frete:"cupom", estrelas:4.9, avaliacoes:"922", vendidos:"1 mil+", parcelas:{n:4, valor:6.33} },
@@ -830,7 +822,7 @@ var PRODUTOS = [
   { img:"img/p54.jpg", nome:"Gato na lareira natalina, enfeite com luz LED",                  cat:"natal",       link:"https://s.shopee.com.br/AKbYZiivQi", preco:55.49,  frete:"cupom", estrelas:5.0, avaliacoes:"18", vendidos:"26" },
   { img:"img/p55.jpg", nome:"Kit 4 capas de almofada de Natal com gatinhos",                   cat:"natal",       link:"https://s.shopee.com.br/4fxBp890h8", preco:39.92,  de:49.90,  desc:20, frete:"cupom", estrelas:4.9, avaliacoes:"63", vendidos:"95" },
   { img:"img/p89.jpg", nome:"Gorro de Papai Noel para gatos", cat:"natal", link:"https://s.shopee.com.br/30pK6hxmaI", preco:13.00, aPartir:true, estrelas:5.0, avaliacoes:"2,1 mil", vendidos:"6 mil" },
-  { img:"img/p90.jpg", nome:"Enfeite de Natal: gato subindo na árvore", cat:"natal", link:"https://s.shopee.com.br/AKbuqbPlJc", preco:35.90, de:39.90, desc:10, estrelas:4.8, avaliacoes:"105", vendidos:"279" },
+  { img:"img/p90.jpg", nome:"Enfeite de Natal: gato subindo na árvore", cat:"natal", link:"https://s.shopee.com.br/AKbuqbPlJc", preco:37.90, de:39.90, desc:5, estrelas:4.8, avaliacoes:"105", vendidos:"279" },
   { img:"img/p91.jpg", nome:"Topo de árvore: gato brincando com a estrela", cat:"natal", link:"https://s.shopee.com.br/3LSAVJwVuO", preco:47.90, de:68.90, desc:30, estrelas:4.9, avaliacoes:"44", vendidos:"146" },
   { img:"img/p92.jpg", nome:"Kit 6 enfeites de gato em acrílico dourado espelhado", cat:"natal", link:"https://s.shopee.com.br/3VlahcvsZR", preco:28.87, aPartir:true, de:37.90, desc:24, estrelas:4.9, avaliacoes:"34", vendidos:"69" },
   { img:"img/p93.jpg", nome:"Enfeite de Natal gato preto, frajola, siamês ou rajado para canto de porta", cat:"natal", link:"https://s.shopee.com.br/3g50tvvFEU", preco:28.90, aPartir:true, estrelas:5.0, avaliacoes:"549", vendidos:"1 mil" },
@@ -842,7 +834,7 @@ var PRODUTOS = [
   { img:"img/p79.jpg", nome:"Caixa de secagem para gatos depois do banho", cat:"higiene", link:"https://s.shopee.com.br/9fME2zg3HD", preco:138.05, aPartir:true},
   { img:"img/p80.jpg", nome:"Bolsa de transporte multifuncional para gatos com alça", cat:"passeio", link:"https://s.shopee.com.br/8pn73SjDy4", preco:226.39, aPartir:true},
   { img:"img/p81.jpg", nome:"Tenda dobrável para gatos, cercadinho de tela respirável", cat:"casa", link:"https://s.shopee.com.br/8fTgr9jrJ3", preco:123.46, desc:59, de:297.88},
-  { img:"img/p82.jpg", nome:"Torre de porta para gatos", cat:"casa", link:"https://s.shopee.com.br/9APxS4hxIA", preco:678.72, desc:11, de:762.60, estrelas:4.9, avaliacoes:"40" },
+  { img:"img/p82.jpg", nome:"Torre de porta para gatos", cat:"casa", link:"https://s.shopee.com.br/9APxS4hxIA", preco:663.47, desc:13, de:762.60, estrelas:4.9, avaliacoes:"40" },
   { img:"img/p83.jpg", nome:"Cama banana para gatos", cat:"casa", link:"https://s.shopee.com.br/1BiXEleLI", preco:54.34, desc:30, de:77.62, aPartir:true, estrelas:4.5, avaliacoes:"64" },
   { img:"img/p84.jpg", nome:"Pente tira-pulgas e removedor de pelos", cat:"higiene", link:"https://s.shopee.com.br/BV8jXl10L", preco:21.45, desc:45, de:39.00, estrelas:5.0, avaliacoes:"7" },
   { img:"img/p85.jpg", nome:"Kit de treinamento para o gato usar o vaso sanitário", cat:"higiene", link:"https://s.shopee.com.br/LoYvqkNfO", preco:78.97, desc:52, de:163.04, aPartir:true, estrelas:4.9, avaliacoes:"52" },
@@ -859,16 +851,16 @@ var PRODUTOS = [
   { img:"img/p108.jpg", nome:"Cortador de unhas com furo de segurança para gatos", cat:"higiene", link:"https://s.shopee.com.br/8fTgrCN3tP", preco:14.50, aPartir:true, de:29.90, desc:52, estrelas:4.9, avaliacoes:"4,5 mil", vendidos:"8 mil" },
   { img:"img/p109.jpg", nome:"Pá coletora de areia em aço inox", cat:"higiene", link:"https://s.shopee.com.br/1gJwWLI5uN", preco:15.80, de:50.00, desc:68, estrelas:4.9, avaliacoes:"3,2 mil", vendidos:"7 mil" },
   { img:"img/p110.jpg", nome:"Areia biodegradável Kadi grãos finos, 4 a 10 kg", cat:"higiene", link:"https://s.shopee.com.br/2BGD7GGBtU", preco:38.86, aPartir:true, de:89.99, desc:57, estrelas:4.8, avaliacoes:"9,8 mil", vendidos:"20 mil" },
-  { img:"img/p111.jpg", nome:"Fonte de água em aço inox Newpet, 3 L", cat:"bebedouros", link:"https://s.shopee.com.br/20wmuxGpET", preco:116.40, de:229.00, desc:49, estrelas:5.0, avaliacoes:"3,8 mil", vendidos:"8 mil" },
+  { img:"img/p111.jpg", nome:"Fonte de água em aço inox Newpet, 3 L", cat:"bebedouros", link:"https://s.shopee.com.br/20wmuxGpET", preco:123.99, de:229.00, desc:46, estrelas:5.0, avaliacoes:"3,8 mil", vendidos:"8 mil" },
   // ----- Medicamentos -----
   { img:"img/p31.jpg", nome:"Antipulgas Frontline Top Spot para gatos, 1 pipeta",              cat:"saude",       link:"https://s.shopee.com.br/AAHvzX68Hu", preco:29.42,  de:42.94,  desc:31, frete:"cupom", estrelas:4.9, avaliacoes:"2,1 mil", vendidos:"7 mil+",  parcelas:{n:5,  valor:6.53} },
   { img:"img/p32.jpg", nome:"Antipulgas Credeli para gatos de 2,1 a 8 kg, 1 comprimido",       cat:"saude",       link:"https://s.shopee.com.br/5q8wpaM5UH", preco:62.00,  de:79.90,  desc:22, frete:"cupom", estrelas:5.0, avaliacoes:"479",     vendidos:"1 mil+",  parcelas:{n:12, valor:5.91} },
   { img:"img/p33.jpg", nome:"Vermitil Cats contra pulgas, carrapatos, sarna e vermes",         cat:"saude",       link:"https://s.shopee.com.br/8pmYP7NbHm", preco:28.00, aPartir:true,  de:35.00,  desc:20, frete:"cupom", estrelas:4.9, avaliacoes:"266", vendidos:"669", parcelas:{n:5, valor:6.22} },
-  { img:"img/p35.jpg", nome:"Vermífugo Verminex Gatos, 4 comprimidos",                         cat:"saude",       link:"https://s.shopee.com.br/1LgXTMtbcf", preco:11.98,  de:15.99,  desc:25, frete:"cupom", estrelas:4.9, avaliacoes:"689",     vendidos:"1 mil+" },
-  { img:"img/p30.jpg", nome:"Suplemento Ball Free 70 g contra bolas de pelo",                  cat:"saude",       link:"https://s.shopee.com.br/8V9i0RQPs4", preco:51.00,  aPartir:true, frete:"cupom", estrelas:5.0, avaliacoes:"3,3 mil", vendidos:"6 mil+",  parcelas:{n:10, valor:5.97} },
+  { img:"img/p35.jpg", nome:"Vermífugo Verminex Gatos, 4 comprimidos",                         cat:"saude",       link:"https://s.shopee.com.br/1LgXTMtbcf", preco:12.98,  de:15.99,  desc:19, frete:"cupom", estrelas:4.9, avaliacoes:"689",     vendidos:"1 mil+" },
+  { img:"img/p30.jpg", nome:"Suplemento Ball Free 70 g contra bolas de pelo",                  cat:"saude",       link:"https://s.shopee.com.br/8V9i0RQPs4", preco:53.50,  aPartir:true, frete:"cupom", estrelas:5.0, avaliacoes:"3,3 mil", vendidos:"6 mil+",  parcelas:{n:10, valor:5.97} },
   { img:"img/p34.jpg", nome:"Suplemento Nutrifull Cat Organnact, 30 ml",                       cat:"saude",       link:"https://s.shopee.com.br/113h4jmcIw", preco:47.37,  de:49.86,  desc:5,  frete:"cupom", estrelas:4.9, avaliacoes:"1,5 mil", vendidos:"2 mil+",  parcelas:{n:9,  valor:5.99} },
-  { img:"img/p36.jpg", nome:"Óleo de peixe cremoso OmeCat3 para gatos",                        cat:"saude",       link:"https://s.shopee.com.br/70KuDoSkyb", preco:79.90,  frete:"cupom", estrelas:4.6, avaliacoes:"24",      vendidos:"75",      parcelas:{n:12, valor:7.75} },
-  { img:"img/p99.jpg", nome:"Suplemento Ograx Gatos com ômega 3, 30 cápsulas", cat:"saude", link:"https://s.shopee.com.br/2LZdJYGRUG", preco:66.05, de:102.90, desc:36, estrelas:4.8, avaliacoes:"1,4 mil", vendidos:"3 mil" },
+  { img:"img/p36.jpg", nome:"Óleo de peixe cremoso OmeCat3 para gatos",                        cat:"saude",       link:"https://s.shopee.com.br/70KuDoSkyb", preco:129.90,  frete:"cupom", estrelas:4.6, avaliacoes:"24",      vendidos:"75",      parcelas:{n:12, valor:7.75} },
+  { img:"img/p99.jpg", nome:"Suplemento Ograx Gatos com ômega 3, 30 cápsulas", cat:"saude", link:"https://s.shopee.com.br/2LZdJYGRUG", preco:82.90, de:102.90, desc:19, estrelas:4.8, avaliacoes:"1,4 mil", vendidos:"3 mil" },
   // ----- Mercado Livre -----
   { img:"img/p27.jpg", nome:"Bebedouro fonte de água Miw 1,5 L com USB",                        cat:"bebedouros", link:"https://meli.la/1NT5mSa", loja:"ml", preco:42.10, de:99.00, desc:57, nota:"no Pix", frete:"gratis", estrelas:4.6, avaliacoes:"761",      vendidos:"10 mil+" },
   { img:"img/p28.jpg", nome:"Areia sanitária Kadi milho e mandioca, 4 kg",                      cat:"higiene",     link:"https://meli.la/2TYmfCd", loja:"ml", preco:26.98, de:37.90,  desc:28, nota:"no Pix", frete:"gratis", estrelas:4.7, avaliacoes:"10,8 mil", vendidos:"50 mil+" },
@@ -990,7 +982,7 @@ var PRODUTOS = [
   var mesN = parseInt(String(PRECOS_EM).split("/")[1], 10);
   // Black Friday: os produtos de BLACK_FRIDAY, na ordem da lista
   var bfItens = BLACK_FRIDAY.map(function (l) { return PRODUTOS.filter(function (p) { return p.link === l; })[0]; }).filter(Boolean);
-  document.getElementById("bf-grid").innerHTML = bfItens.map(function (p, i) { return mini(p, i + 1, "black-friday"); }).join("");
+  var bfg = document.getElementById("bf-grid"); if (bfg) bfg.innerHTML = bfItens.map(function (p, i) { return mini(p, i + 1, "black-friday"); }).join("");
   var bfd = document.getElementById("bf-data"); if (bfd) bfd.textContent = PRECOS_EM;
   // Painel do grupo: fotos das rações e do sachê de GRUPO_FOTOS (o texto mostra o maior desconto entre elas)
   var gh = document.getElementById("g-hoje");
