@@ -78,6 +78,7 @@ h1 em{font-style:normal;color:var(--green-deep)}
 .card h3{margin:0 2px 8px;min-height:2.5em;font:700 14px/1.25 var(--body);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-wrap:balance}
 .price{display:flex;flex-direction:column;align-items:center;gap:2px;margin-bottom:6px}
 .price s{font:700 12px/1 var(--body);color:#8a8079;text-decoration-color:var(--orange)}
+.price small{font:700 11.5px/1.2 var(--body);color:var(--muted)}
 .price b{font:800 clamp(20px,5.6vw,24px)/1 var(--display);color:var(--orange-deep);letter-spacing:-.03em}
 .ship{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:24px;margin-bottom:9px;padding:0 6px;font:700 12px/1.15 var(--body);color:var(--muted)}
 .ship svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -145,20 +146,20 @@ footer a{color:var(--muted);font-weight:700}
 // Links de afiliado da conta imperiofelinoloja (an_18332531179), gerados no painel em 24/10/2026
 // com Sub_id1 "anuncio", Sub_id2 "ofertas" e Sub_id3 = id abaixo.
 // frete: "gratis" = frete grátis na Shopee; "cupom" = cupom de até R$ 40 de desconto no frete.
-var PRECOS_EM = "16/12/2026";
+var PRECOS_EM = "22/12/2026";
 var RACOES = [
-  { id:"miacat",         tipo:"adultos",   img:"../img/p60.jpg", nome:"Mia Cat Premium filhotes e adultos, 10 kg",         link:"https://s.shopee.com.br/4fxEs61nM7", preco:65.85,  de:99.99,  frete:"gratis" },
+  { id:"miacat",         tipo:"adultos",   img:"../img/p60.jpg", nome:"Mia Cat Premium filhotes e adultos, 10 kg",         link:"https://s.shopee.com.br/4fxEs61nM7", preco:70.19, nota:"com cupom",  frete:"gratis" },
   { id:"kin",            tipo:"castrados", img:"../img/p65.jpg", nome:"Kin Premium gatos castrados, 10,1 kg",              link:"https://s.shopee.com.br/7puGdugwLH", preco:67.99,  de:140.00, frete:"cupom" },
-  { id:"nutrican",       tipo:"adultos",   img:"../img/p69.jpg", nome:"Nutrican Premium gatos adultos carne e frango, 10 kg", link:"https://s.shopee.com.br/1W0D7O3N3Y", preco:71.59,  de:99.99,  frete:"gratis" },
-  { id:"goldenspecial",  tipo:"castrados", img:"../img/p47.jpg", nome:"Golden Special gatos castrados, 10 kg",            link:"https://s.shopee.com.br/qkd6L70JG", preco:129.90, de:150.00, frete:"cupom" },
-  { id:"quatreecarne",   tipo:"adultos",   img:"../img/p70.jpg", nome:"Quatree gatos adultos carne, 10 kg",                link:"https://s.shopee.com.br/60ScTezZnl", preco:119.90, de:174.90, frete:"cupom" },
-  { id:"quatreegourmet", tipo:"adultos",   img:"../img/p56.jpg", nome:"Quatree Gourmet gatos adultos, 10,1 kg",            link:"https://s.shopee.com.br/906E22yh9K", preco:122.18, de:209.90, frete:"cupom" },
-  { id:"granplus",       tipo:"adultos",   img:"../img/p57.jpg", nome:"GranPlus Choice gatos adultos frango e carne, 10,1 kg", link:"https://s.shopee.com.br/9Kj4QeOITu", preco:119.90, de:169.90, frete:"cupom" },
+  { id:"nutrican",       tipo:"adultos",   img:"../img/p69.jpg", nome:"Nutrican Premium gatos adultos carne e frango, 10 kg", link:"https://s.shopee.com.br/1W0D7O3N3Y", preco:73.99,  de:99.99,  frete:"gratis" },
+  { id:"goldenspecial",  tipo:"castrados", img:"../img/p47.jpg", nome:"Golden Special gatos castrados, 10 kg",            link:"https://s.shopee.com.br/qkd6L70JG", preco:150.00, frete:"cupom" },
+  { id:"quatreecarne",   tipo:"adultos",   img:"../img/p70.jpg", nome:"Quatree gatos adultos carne, 10 kg",                link:"https://s.shopee.com.br/60ScTezZnl", preco:113.91, nota:"no Pix", frete:"cupom" },
+  { id:"quatreegourmet", tipo:"adultos",   img:"../img/p56.jpg", nome:"Quatree Gourmet gatos adultos, 10,1 kg",            link:"https://s.shopee.com.br/906E22yh9K", preco:128.16, de:209.90, frete:"cupom" },
+  { id:"granplus",       tipo:"adultos",   img:"../img/p57.jpg", nome:"GranPlus Choice gatos adultos frango e carne, 10,1 kg", link:"https://s.shopee.com.br/9Kj4QeOITu", preco:113.91, nota:"no Pix", frete:"cupom" },
   { id:"goldencastrado", tipo:"castrados", img:"../img/p71.jpg", nome:"Golden gatos castrados frango e carne, 10 kg",       link:"https://s.shopee.com.br/4VdoguIYQi", preco:139.90, de:219.90, frete:"cupom" },
-  { id:"goldenformula",  tipo:"castrados", img:"../img/p62.jpg", nome:"Golden Fórmula gatos castrados salmão, 10,1 kg",     link:"https://s.shopee.com.br/113wVLG5bi", preco:154.90, de:239.30, frete:"cupom" },
+  { id:"goldenformula",  tipo:"castrados", img:"../img/p62.jpg", nome:"Golden Fórmula gatos castrados salmão, 10,1 kg",     link:"https://s.shopee.com.br/113wVLG5bi", preco:159.90, de:239.30, frete:"cupom" },
   { id:"quatreelife",    tipo:"castrados", img:"../img/p64.jpg", nome:"Quatree Life gatos castrados salmão, 10 kg",        link:"https://s.shopee.com.br/6L5Sr8mqcU", preco:169.90, de:239.90, frete:"cupom" },
-  { id:"goldenselecao",  tipo:"castrados", img:"../img/p72.jpg", nome:"Golden Seleção Natural gatos castrados, 10 kg",     link:"https://s.shopee.com.br/9APeFUDqkN", preco:169.90, de:299.90, frete:"cupom" },
-  { id:"quatreesupreme", tipo:"castrados", img:"../img/p59.jpg", nome:"Quatree Supreme gatos castrados frango e batata-doce, 10 kg", link:"https://s.shopee.com.br/2qVaghZm4F", preco:209.90, de:259.90, frete:"cupom" }
+  { id:"goldenselecao",  tipo:"castrados", img:"../img/p72.jpg", nome:"Golden Seleção Natural gatos castrados, 10 kg",     link:"https://s.shopee.com.br/9APeFUDqkN", preco:174.90, de:299.90, frete:"cupom" },
+  { id:"quatreesupreme", tipo:"castrados", img:"../img/p59.jpg", nome:"Quatree Supreme gatos castrados frango e batata-doce, 10 kg", link:"https://s.shopee.com.br/2qVaghZm4F", preco:199.41, nota:"no Pix", frete:"cupom" }
 ];
 var META_PIXEL_ID = "1279419466725271";
 
@@ -177,7 +178,7 @@ document.getElementById("lista").innerHTML = lista.map(function (p, n) {
   return '<li class="card' + (p.id === PRIMEIRO ? ' first' : '') + '" data-tipo="' + p.tipo + '" data-frete="' + p.frete + '">' +
     '<div class="ph"><img src="' + p.img + '" alt="" width="400" height="400" ' + (n < 4 ? 'fetchpriority="high"' : 'loading="lazy"') + '>' + (desc ? '<em>-' + desc + '%</em>' : '') + '</div>' +
     '<h3>' + p.nome + '</h3>' +
-    '<span class="price">' + (desc ? '<s>' + brl(p.de) + '</s>' : '') + '<b>' + brl(p.preco) + '</b></span>' + ship +
+    '<span class="price">' + (desc ? '<s>' + brl(p.de) + '</s>' : '') + '<b>' + brl(p.preco) + '</b>' + (p.nota ? '<small>' + p.nota + '</small>' : '') + '</span>' + ship +
     '<a class="btn" href="' + p.link + '" data-id="' + p.id + '" data-preco="' + p.preco + '" rel="noopener sponsored">Ver na Shopee</a></li>';
 }).join("");
 document.getElementById("em").textContent = PRECOS_EM;
