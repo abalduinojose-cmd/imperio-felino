@@ -316,10 +316,28 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;text-wrap:balance;marg
 @media (max-width:380px){.reel .go .ext{display:none}}
 .reel.out>img{filter:grayscale(.7)}
 /* Reels em vídeo (18/11): vídeo 9:16 de fundo e o produto no canto de baixo */
-.reel.rv{aspect-ratio:9/16;background:#1b1714;border-color:transparent}
-.reel.rv video{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;background:#1b1714}
+/* a capa (img) fica sempre atrás; o vídeo só aparece por cima quando o primeiro quadro está pronto, então nunca fica preto */
+.reel.rv{aspect-ratio:9/16;background:#efe8e0;border-color:transparent}
+.reel.rv>.rv-capa,.reel.rv video{position:absolute;inset:0;z-index:-2;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;transform:none}
+.reel.rv video{opacity:0;transition:opacity .2s linear}
+.reel.rv.pronto video{opacity:1}
+.rv-link{position:absolute;inset:0;color:#fff;text-decoration:none;border-radius:inherit;-webkit-user-drag:none}
+.rv-link:focus-visible{outline-offset:-3px}
+/* parado: play grande no meio; tocando: pausa pequena no canto */
+.rv-play{position:absolute;top:36%;left:50%;width:54px;height:54px;margin:-27px 0 0 -27px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(22,19,17,.62);color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rv-play:hover{background:rgba(22,19,17,.8)}
+.rv-play:focus-visible{outline-color:#fff;outline-offset:-4px;border-radius:50%}
+.rv-play svg{width:24px;height:24px}
+.rv-play .i-pausa,.tocando .rv-play .i-play{display:none}
+.tocando .rv-play .i-pausa{display:block}
+.tocando .rv-play{top:0;left:auto;right:0;width:44px;height:44px;margin:0;background:none}
+.tocando .rv-play::before{content:"";position:absolute;inset:7px;z-index:-1;border-radius:50%;background:rgba(22,19,17,.6)}
+.tocando .rv-play svg{width:14px;height:14px}
+.reels-row{cursor:grab}
+.reels-row.arrastando{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.reels-row.arrastando .rv-link{pointer-events:none}
 .reel.rv::after{content:"";position:absolute;inset:auto 0 0;height:45%;z-index:-1;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.55),transparent)}
-.reel.rv.out video{filter:grayscale(.7)}
+.reel.rv.out video,.reel.rv.out .rv-capa{filter:grayscale(.7)}
 .rv-prod{position:absolute;left:6px;right:6px;bottom:6px;display:flex;flex-direction:column;gap:6px;padding:6px;border-radius:13px;background:rgba(22,19,17,.86);backdrop-filter:blur(10px) saturate(140%);-webkit-backdrop-filter:blur(10px) saturate(140%);box-shadow:0 8px 20px -10px rgba(0,0,0,.6)}
 .rv-row{display:flex;align-items:center;gap:7px;min-width:0}
 .rv-row img{flex:none;width:40px;height:40px;border-radius:9px;object-fit:cover;background:#fff}
@@ -558,14 +576,12 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;text-wrap:balance;marg
 .chat{box-shadow:0 1px 3px rgba(16,60,38,.12)}
 .chat-body{height:286px;background:#f6faf7}
 .msg-card,.chat-body .typing{box-shadow:0 1px 2px rgba(16,60,38,.1)}
-/* Em alta em dezembro: 6 vídeos, 2 por linha no celular e 6 no computador */
+/* Em alta em dezembro: 6 produtos no card padrão (arrasta no celular, 3 ou 6 por linha no computador) */
 .alta-head{margin-bottom:14px;padding-inline:4px}
 .alta-head h2{font-size:clamp(22px,3.4vw,30px);font-weight:800;line-height:1.1}
 .alta-head p{margin:4px 0 0;font-size:14px;font-weight:600;line-height:1.4;color:var(--muted)}
-.alta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-@media (min-width:720px){.alta-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
-@media (min-width:1100px){.alta-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.alta-grid .rv-txt .reel-price s{display:none}}
-.alta-grid .go .ext{display:none}
+@media (min-width:720px){.alta .shelf{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1100px){.alta .shelf{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.alta .shelf .go .ext{display:none}}
 .rv-views{position:absolute;top:8px;left:8px;display:inline-flex;align-items:center;gap:4px;padding:4px 8px 4px 6px;border-radius:999px;background:rgba(22,19,17,.6);color:#fff;font-size:12px;font-weight:700;line-height:1.2}
 .rv-views svg{width:12px;height:12px}
 .rv-views i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -620,9 +636,9 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;text-wrap:balance;marg
   <section class="section alta" id="em-alta" aria-labelledby="alta-titulo">
     <div class="alta-head">
       <h2 id="alta-titulo">Em alta em dezembro</h2>
-      <p>Os vídeos mais vistos em 30 dias. Toque para comprar.</p>
+      <p>Os produtos dos vídeos mais vistos em 30 dias.</p>
     </div>
-    <div class="alta-grid" id="alta-grid"></div>
+    <div class="shelf" id="alta-grid"></div>
   </section>
 
   <section class="section insta" id="viu-no-instagram" aria-labelledby="insta-titulo">
@@ -638,7 +654,7 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;text-wrap:balance;marg
         <button type="button" data-reels="1" aria-label="Avançar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
     </div>
-    <p class="ig-sub">Vídeos recentes do perfil. Toque para comprar.</p>
+    <p class="ig-sub">Arraste para o lado e toque no produto para comprar.</p>
     <div class="reels-row" id="insta-shelf"></div>
   </section>
 
@@ -785,7 +801,7 @@ var GRUPO_FOTOS = [
 ];
 
 // ===== Em alta em dezembro =====
-// Os 6 Reels de produto mais vistos nos últimos 30 dias (22/11 a 22/12/2026), sem repetir produto. "views" foi lido no perfil em 22/12.
+// Produtos dos 6 Reels mais vistos nos últimos 30 dias (22/11 a 22/12/2026), sem repetir produto. "views" foi lido no perfil em 22/12.
 // Ao trocar o mês, mudar também o título da seção #em-alta.
 var EM_ALTA = [
   { video:"DgtK1VAJm4I", link:"https://s.shopee.com.br/5VXsHY9myC", views:"690 mil" },  // peixe elétrico
@@ -797,6 +813,7 @@ var EM_ALTA = [
 ];
 
 // ===== Você viu no Instagram =====
+// A seção mostra primeiro os vídeos de EM_ALTA e depois os de REELS.
 // Reels recentes (sem repetir os de EM_ALTA) e o produto de cada um. O vídeo fica em videos/<código do Reel>.mp4 (sem som, 480 px)
 // e a capa em videos/<código>.jpg. Novo Reel: baixar, comprimir com o ffmpeg e pôr uma linha aqui.
 var REELS = [
@@ -1026,16 +1043,20 @@ var PRODUTOS = [
     return /class="ship/.test(h) ? h : h + '<span class="parc"></span>';
   }
   function reel(r, p, lugar) {
-    return '<a class="reel rv' + (p.esgotado ? ' out' : '') + '" href="' + esc(p.link) + '" data-loja="' + (p.loja || "shopee") + '" data-nome="' + esc(p.nome) + '" data-lugar="' + (lugar || "instagram-video") + '" target="_blank" rel="noopener sponsored">' +
-      '<video muted playsinline loop preload="none" poster="videos/' + r.video + '.jpg" data-src="videos/' + r.video + '.mp4" aria-hidden="true"></video>' +
+    return '<div class="reel rv' + (p.esgotado ? ' out' : '') + '">' +
+      '<img class="rv-capa" src="videos/' + r.video + '.jpg" alt="" decoding="async" fetchpriority="low" draggable="false">' +
+      '<video muted playsinline loop preload="none" data-src="videos/' + r.video + '.mp4" aria-hidden="true" tabindex="-1"></video>' +
+      '<a class="rv-link" draggable="false" href="' + esc(p.link) + '" data-loja="' + (p.loja || "shopee") + '" data-nome="' + esc(p.nome) + '" data-lugar="' + (lugar || "instagram-video") + '" target="_blank" rel="noopener sponsored">' +
       (r.views ? '<span class="rv-views">' + PLAY + esc(r.views) + '<i> visualizações</i></span>' : '') +
       (p.esgotado ? badges(p) : '') +
       '<span class="rv-prod"><span class="rv-row"><img src="' + esc(p.img) + '" alt="" loading="lazy"><span class="rv-txt"><b>' + esc(p.nome) + '</b>' +
       (p.preco ? '<span class="reel-price">' + (p.aPartir ? '<small>a partir de</small>' : '') + brl(p.preco) + (p.desc ? '<span class="rv-off">-' + p.desc + '%</span>' : '') + (p.nota ? '<span class="rv-nota">' + esc(p.nota) + '</span>' : '') + (p.de ? '<s>' + brl(p.de) + '</s>' : '') + '</span>' : '') +
-      '</span></span>' + buy(p) + '</span></a>';
+      '</span></span>' + buy(p) + '</span></a>' +
+      '<button type="button" class="rv-play" aria-label="Tocar o vídeo: ' + esc(p.nome) + '">' + PLAY.replace('<svg', '<svg class="i-play"') +
+      '<svg class="i-pausa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg></button></div>';
   }
-  function card(p) {
-    return '<a class="card' + (p.esgotado ? ' out' : '') + '" href="' + esc(p.link) + '" data-loja="' + (p.loja || "shopee") + '" data-nome="' + esc(p.nome) + '" data-lugar="secao-' + p.cat + '" target="_blank" rel="noopener sponsored">' +
+  function card(p, lugar) {
+    return '<a class="card' + (p.esgotado ? ' out' : '') + '" href="' + esc(p.link) + '" data-loja="' + (p.loja || "shopee") + '" data-nome="' + esc(p.nome) + '" data-lugar="' + (lugar || 'secao-' + p.cat) + '" target="_blank" rel="noopener sponsored">' +
       '<div class="pic"><img src="' + esc(p.img) + '" alt="" loading="lazy">' + badges(p) + '</div>' +
       '<div class="body"><h3>' + esc(p.nome) + '</h3>' + stars(p) + price(p) + buy(p) + '</div></a>';
   }
@@ -1084,12 +1105,12 @@ var PRODUTOS = [
   }
 
   // Em alta em dezembro
-  var altaHtml = EM_ALTA.map(function (r) { var p = PRODUTOS.filter(function (x) { return x.link === r.link; })[0]; return p ? reel(r, p, "em-alta-video") : ""; }).join("");
+  var altaHtml = EM_ALTA.map(function (r) { var p = PRODUTOS.filter(function (x) { return x.link === r.link; })[0]; return p ? card(p, "em-alta") : ""; }).join("");
   document.getElementById("alta-grid").innerHTML = altaHtml;
   document.getElementById("em-alta").hidden = !altaHtml;
 
   // Você viu no Instagram
-  var instaItens = REELS.map(function (r) { var p = PRODUTOS.filter(function (x) { return x.link === r.link; })[0]; return p ? { r: r, p: p } : null; }).filter(Boolean);
+  var instaItens = EM_ALTA.concat(REELS).map(function (r) { var p = PRODUTOS.filter(function (x) { return x.link === r.link; })[0]; return p ? { r: r, p: p } : null; }).filter(Boolean);
   var instaSec = document.getElementById("viu-no-instagram");
   var igSeg = document.getElementById("ig-seg"); if (igSeg) igSeg.textContent = IG_SEGUIDORES;
   if (instaItens.length) document.getElementById("insta-shelf").innerHTML = instaItens.map(function (x) { return reel(x.r, x.p); }).join("") +
@@ -1097,24 +1118,57 @@ var PRODUTOS = [
       '<span class="rm-ring"><img src="img/avatar.jpg" alt=""></span><b>Achadinho novo todo dia nos Reels</b>' +
       '<span class="rm-btn">Ver no Instagram</span></a>';
   else if (instaSec) instaSec.hidden = true;
-  // Vídeos dos Reels: carregam quando chegam perto da tela e tocam (sem som) só enquanto aparecem
+  // Vídeos do Instagram: tocam sozinhos (sem som) enquanto aparecem, e o próximo já vai carregando.
+  // O botão de cada um pausa ou toca. Com "reduzir movimento" ligado no aparelho, só tocam pelo botão.
   (function () {
-    var vids = document.querySelectorAll("#alta-grid video, #insta-shelf video");
+    var vids = [].slice.call(document.querySelectorAll("#insta-shelf video"));
     if (!vids.length) return;
     var calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    function carrega(v) { if (!v.src) { v.src = v.dataset.src; } }
-    if (!("IntersectionObserver" in window)) { vids.forEach(function (v) { carrega(v); if (!calmo) v.play().catch(function () {}); }); return; }
-    var perto = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { carrega(e.target); perto.unobserve(e.target); } });
-    }, { rootMargin: "200px 400px" });
+    function carrega(v) { if (v && !v.src) { v.preload = "auto"; v.src = v.dataset.src; } }
+    function toca(v) { carrega(v); var pr = v.play(); if (pr) pr.catch(function () {}); }
+    vids.forEach(function (v) {
+      var cartao = v.parentNode, bt = cartao.querySelector(".rv-play"), nome = cartao.querySelector(".rv-link").dataset.nome;
+      v.muted = true;
+      function estado() {
+        cartao.classList.toggle("tocando", !v.paused);
+        bt.setAttribute("aria-label", (v.paused ? "Tocar" : "Pausar") + " o vídeo: " + nome);
+      }
+      function pronto() { cartao.classList.add("pronto"); }
+      v.addEventListener("play", estado); v.addEventListener("pause", estado);
+      if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(pronto);
+      else v.addEventListener("timeupdate", function f() { if (v.currentTime > 0) { pronto(); v.removeEventListener("timeupdate", f); } });
+      bt.addEventListener("click", function () {
+        if (v.paused) { v._pausado = false; toca(v); } else { v._pausado = true; v.pause(); }
+      });
+    });
+    if (!("IntersectionObserver" in window)) return;
     var tela = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         var v = e.target;
-        if (e.isIntersecting && !calmo) { carrega(v); var pr = v.play(); if (pr) pr.catch(function () {}); }
-        else v.pause();
+        if (e.intersectionRatio >= 0.6) {
+          if (!calmo && !v._pausado) { toca(v); carrega(vids[vids.indexOf(v) + 1]); }
+        } else { v.pause(); if (!e.isIntersecting) v._pausado = false; }
       });
-    }, { threshold: 0.6 });
-    vids.forEach(function (v) { perto.observe(v); tela.observe(v); });
+    }, { threshold: [0, 0.6] });
+    vids.forEach(function (v) { tela.observe(v); });
+  })();
+  // Arrastar com o mouse (no toque o navegador já faz)
+  (function () {
+    var row = document.getElementById("insta-shelf"), x0 = null, s0 = 0, moveu = false;
+    row.addEventListener("pointerdown", function (e) {
+      moveu = false;
+      if (e.pointerType === "mouse" && e.button === 0) { x0 = e.clientX; s0 = row.scrollLeft; }
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (x0 === null) return;
+      if (!moveu && Math.abs(e.clientX - x0) > 6) { moveu = true; row.classList.add("arrastando"); }
+      if (moveu) row.scrollLeft = s0 - (e.clientX - x0);
+    });
+    function solta() { if (x0 === null) return; x0 = null; row.classList.remove("arrastando"); }
+    window.addEventListener("pointerup", solta); window.addEventListener("pointercancel", solta); window.addEventListener("blur", solta);
+    // soltar depois de arrastar não abre o produto
+    row.addEventListener("click", function (e) { if (moveu) { e.preventDefault(); e.stopPropagation(); moveu = false; } }, true);
+    row.addEventListener("dragstart", function (e) { e.preventDefault(); });
   })();
   (function () {
     var row = document.getElementById("insta-shelf"), bts = document.querySelectorAll("[data-reels]");
