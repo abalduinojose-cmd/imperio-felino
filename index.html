@@ -316,8 +316,6 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;text-wrap:balance;marg
 .tocando .rv-play{top:0;left:auto;right:0;width:44px;height:44px;margin:0;background:none}
 .tocando .rv-play::before{content:"";position:absolute;inset:7px;z-index:-1;border-radius:50%;background:rgba(22,19,17,.6)}
 .tocando .rv-play svg{width:14px;height:14px}
-.rv-ig{position:absolute;left:8px;right:8px;bottom:8px;height:36px;display:grid;place-items:center;border-radius:11px;background:rgba(255,255,255,.94);color:#1b1714;font-size:13px;font-weight:700}
-.so-video:not(.tocando) .rv-play{top:58%}
 .reels-row{cursor:grab}
 .reels-row.arrastando{cursor:grabbing;scroll-snap-type:none;user-select:none}
 .reels-row.arrastando .rv-link{pointer-events:none}
@@ -636,7 +634,7 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;text-wrap:balance;marg
         <button type="button" data-reels="1" aria-label="Avançar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
     </div>
-    <p class="ig-sub">Os vídeos mais vistos da página. Arraste para o lado.</p>
+    <p class="ig-sub">Arraste para o lado e toque no produto para comprar.</p>
     <div class="reels-row" id="insta-shelf"></div>
   </section>
 
@@ -788,22 +786,20 @@ var EM_ALTA = [
 ];
 
 // ===== Você viu no Instagram =====
-// Os vídeos mais vistos de TODA a história da página (lidos no perfil em 25/12/2026, 1.140 Reels), não só os recentes.
-// Primeiro os campeões (sem produto: abrem no Instagram), depois os mais vistos que têm produto (link).
+// SÓ vídeo de produto: os 10 mais vistos dos últimos 45 dias (10/11 a 25/12/2026), sem repetir produto. "views" lido no perfil em 25/12.
+// "link" é o produto da lista PRODUTOS. Se o produto ainda não está na lista, pôr também nome e img aqui (o cartão sai sem preço).
 // O vídeo fica em videos/<código do Reel>.mp4 (sem som, 480 px) e a capa em videos/<código>.jpg.
 var REELS = [
-  { video:"DAI1wuLpoz-", views:"24,2 mi", titulo:"Gato comendo ração com as patinhas" },
-  { video:"C-KzFXsOs-P", views:"14,7 mi", titulo:"Brincando de luta com o irmão mais velho" },
-  { video:"C-XZCM1uD4A", views:"13,1 mi", titulo:"A reação do gato quando o brinquedo foi para o teto" },
-  { video:"C84p5QnOwIC", views:"11,7 mi", titulo:"Gato controlando os pensamentos intrusivos" },
-  { video:"C_NW4zZx2Es", views:"9 mi", titulo:"O gato escondido em um lugar peculiar" },
-  { video:"Dc1MRUEu66T", views:"829 mil", link:"https://s.shopee.com.br/7pu2CAOo78" },  // lagarto robô escalador
-  { video:"DfSZXCPJSe7", views:"653 mil", link:"https://s.shopee.com.br/9pfeFIfPwE" },  // petisco Whiskas anti bola de pelo
-  { video:"DewvCIRJ0Kw", views:"398 mil", link:"https://s.shopee.com.br/20wQaWk0JS" },  // mochila bolsa-colete
+  { video:"DgtK1VAJm4I", views:"690 mil", link:"https://s.shopee.com.br/5VXsHY9myC" },  // peixe elétrico
+  { video:"DfzIJXlJa4I", views:"462 mil", link:"https://s.shopee.com.br/8VAY4zVDDA", nome:"Meias de patinha de gato", img:"img/p134.jpg" },
+  { video:"DhBak-opWAU", views:"398 mil", link:"https://s.shopee.com.br/3qNtVt0mlN" },  // petisco anti bola de pelo
   { video:"DhGWngMpm6Q", views:"387 mil", link:"https://s.shopee.com.br/5LES5FAQJB" },  // cama suspensa
-  { video:"DerMIdeJRWy", views:"251 mil", link:"https://s.shopee.com.br/9APWIKfPJp" },  // saco de dormir caverna
+  { video:"Dg7zwKapblG", views:"229 mil", link:"https://s.shopee.com.br/5qAigA8WII" },  // bichinho saltitante
+  { video:"DgDqflEpULo", views:"223 mil", link:"https://s.shopee.com.br/1LhrsI8N8h", nome:"Projetor de luz interativo para gatos", img:"img/p135.jpg" },
   { video:"Dgk0LLyJjzV", views:"156 mil", link:"https://s.shopee.com.br/5frITr99dH" },  // ninho de sofá
-  { video:"DhD2_gNpHdA", views:"149 mil", link:"https://s.shopee.com.br/AAJhq7s1VA" }  // braços musculosos
+  { video:"DhD2_gNpHdA", views:"149 mil", link:"https://s.shopee.com.br/AAJhq7s1VA" },  // braços musculosos
+  { video:"Dg2Iv95pB49", views:"135 mil", link:"https://s.shopee.com.br/6fjpfhw8zm" },  // ratinho com controle
+  { video:"DglCcf-pQ34", views:"62 mil", link:"https://s.shopee.com.br/6q3Fs0vVep" }  // xícaras empilháveis
 ];
 // Seguidores do @imperiofelino_miau (atualizar de vez em quando)
 var IG_SEGUIDORES = "217 mil";
@@ -1001,22 +997,16 @@ PRODUTOS = PRODUTOS.filter(function (p) { return !p.esgotado; });
     if (p.parcelas && !p.esgotado) return h.replace(/<span class="ship[\s\S]*$/, '') + '<span class="parc">ou <b>' + p.parcelas.n + 'x</b> de ' + brl(p.parcelas.valor) + '</span>';
     return /class="ship/.test(h) ? h : h + '<span class="parc"></span>';
   }
-  // Vídeo do Instagram. Com produto (p): abre o produto. Sem produto: abre o próprio Reel.
   function reel(r, p) {
-    var nome = p ? p.nome : r.titulo;
-    return '<div class="reel rv' + (p ? '' : ' so-video') + '">' +
+    return '<div class="reel rv">' +
       '<img class="rv-capa" src="videos/' + r.video + '.jpg" alt="" decoding="async" fetchpriority="low" draggable="false">' +
       '<video muted playsinline loop preload="none" data-src="videos/' + r.video + '.mp4" aria-hidden="true" tabindex="-1"></video>' +
-      (p
-        ? '<a class="rv-link" draggable="false" href="' + esc(p.link) + '" data-loja="' + (p.loja || "shopee") + '" data-nome="' + esc(nome) + '" data-lugar="instagram-video" target="_blank" rel="noopener sponsored">'
-        : '<a class="rv-link" draggable="false" href="https://www.instagram.com/reel/' + r.video + '/" data-nome="' + esc(nome) + '" aria-label="' + esc(nome) + ': ver no Instagram" target="_blank" rel="noopener">') +
+      '<a class="rv-link" draggable="false" href="' + esc(p.link) + '" data-loja="shopee" data-nome="' + esc(p.nome) + '" data-lugar="instagram-video" target="_blank" rel="noopener sponsored">' +
       (r.views ? '<span class="rv-views">' + PLAY + esc(r.views) + '<i> visualizações</i></span>' : '') +
-      (p
-        ? '<span class="rv-prod"><span class="rv-row"><img src="' + esc(p.img) + '" alt="" loading="lazy"><span class="rv-txt"><b>' + esc(nome) + '</b>' +
-          (p.preco ? '<span class="reel-price">' + (p.aPartir ? '<small>a partir de</small>' : '') + brl(p.preco) + (p.desc ? '<span class="rv-off">-' + p.desc + '%</span>' : '') + (p.nota ? '<span class="rv-nota">' + esc(p.nota) + '</span>' : '') + (p.de ? '<s>' + brl(p.de) + '</s>' : '') + '</span>' : '') +
-          '</span></span>' + buy(p) + '</span>'
-        : '<span class="rv-ig">Ver no Instagram</span>') + '</a>' +
-      '<button type="button" class="rv-play" aria-label="Tocar o vídeo: ' + esc(nome) + '">' + PLAY.replace('<svg', '<svg class="i-play"') +
+      '<span class="rv-prod"><span class="rv-row"><img src="' + esc(p.img) + '" alt="" loading="lazy"><span class="rv-txt"><b>' + esc(p.nome) + '</b>' +
+      (p.preco ? '<span class="reel-price">' + (p.aPartir ? '<small>a partir de</small>' : '') + brl(p.preco) + (p.desc ? '<span class="rv-off">-' + p.desc + '%</span>' : '') + (p.nota ? '<span class="rv-nota">' + esc(p.nota) + '</span>' : '') + (p.de ? '<s>' + brl(p.de) + '</s>' : '') + '</span>' : '<span class="rv-nota">Ver preço na loja</span>') +
+      '</span></span>' + buy(p) + '</span></a>' +
+      '<button type="button" class="rv-play" aria-label="Tocar o vídeo: ' + esc(p.nome) + '">' + PLAY.replace('<svg', '<svg class="i-play"') +
       '<svg class="i-pausa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg></button></div>';
   }
   function card(p, lugar) {
@@ -1074,7 +1064,7 @@ PRODUTOS = PRODUTOS.filter(function (p) { return !p.esgotado; });
   document.getElementById("em-alta").hidden = !altaHtml;
 
   // Você viu no Instagram
-  var instaItens = REELS.map(function (r) { if (!r.link) return { r: r, p: null }; var p = PRODUTOS.filter(function (x) { return x.link === r.link; })[0]; return p ? { r: r, p: p } : null; }).filter(Boolean);
+  var instaItens = REELS.map(function (r) { var p = PRODUTOS.filter(function (x) { return x.link === r.link; })[0] || (r.nome ? r : null); return p ? { r: r, p: p } : null; }).filter(Boolean);
   var instaSec = document.getElementById("viu-no-instagram");
   var igSeg = document.getElementById("ig-seg"); if (igSeg) igSeg.textContent = IG_SEGUIDORES;
   if (instaItens.length) document.getElementById("insta-shelf").innerHTML = instaItens.map(function (x) { return reel(x.r, x.p); }).join("") +
