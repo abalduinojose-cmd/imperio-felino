@@ -926,7 +926,7 @@ PRODUTOS = PRODUTOS.filter(function (p) { return !p.esgotado; });
   }
   function card(p, lugar) {
     return '<a class="card" href="' + esc(p.link) + '" data-loja="shopee" data-nome="' + esc(p.nome) + '" data-lugar="' + (lugar || 'secao-' + p.cat) + '" target="_blank" rel="noopener sponsored">' +
-      '<span class="pic"><img src="' + esc(p.img) + '" alt="" width="640" height="640" loading="lazy" decoding="async"></span>' +
+      '<span class="pic"><img src="' + esc(p.img) + '" alt="" width="640" height="640" loading="lazy" decoding="sync"></span>' +
       '<h3>' + esc(p.nome) + '</h3>' + stars(p) + price(p) + BUY + '</a>';
   }
   // Cupons: mostra só os que ainda valem
