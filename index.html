@@ -26,7 +26,7 @@
 @font-face{font-family:"Figtree";font-style:normal;font-weight:300 900;font-display:block;src:url(fonts/figtree-latin.woff2) format("woff2")}
 </style>
 <style>
-/* Layout: topo (gato + grupo), busca e categorias com foto, Em alta, Instagram, seções com setas, prévia do grupo, cupons, como funciona, rodapé. Tema claro único. */
+/* Layout: topo (gato + grupo), Em alta (destaque, fotos grandes), Instagram, busca, seções com setas, prévia do grupo, cupons, como funciona, rodapé. Tema claro único. */
 :root{
   --bg:#ffffff;
   --bg-soft:#faf8f6;
@@ -375,8 +375,8 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;text-wrap:balance;marg
 .h{font-size:clamp(23px,3.2vw,32px);font-weight:800;line-height:1.1;letter-spacing:-.03em}
 
 /* Busca */
-.achar{margin-top:32px;scroll-margin-top:12px}
-@media (min-width:720px){.achar{margin-top:52px}}
+.achar{margin-top:48px;scroll-margin-top:12px}
+@media (min-width:720px){.achar{margin-top:80px}}
 .achar-top{display:grid;gap:14px;padding-inline:4px}
 @media (min-width:860px){.achar-top{grid-template-columns:1fr minmax(0,440px);align-items:center;gap:32px}}
 .busca{position:relative;display:flex;align-items:center}
@@ -390,18 +390,9 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;text-wrap:balance;marg
 .busca-x:hover{color:var(--ink)}
 .busca-x svg{width:18px;height:18px}
 
-/* Categorias com foto: "multiply" funde o fundo branco da foto com a cor do quadro */
-.cats{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 8px}
-@media (min-width:860px){.cats{grid-template-columns:repeat(8,minmax(0,1fr));gap:16px;margin-top:26px}}
-.cats a{display:block;text-decoration:none;text-align:center;border-radius:20px;color:var(--ink)}
-.cats span{display:block;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#fbeee6;transition:background-color .2s var(--ease-out)}
-.cats img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;transition:transform .35s var(--ease-out)}
-.cats b{display:block;margin-top:8px;font-size:12.5px;font-weight:700;line-height:1.25;text-wrap:balance}
-@media (min-width:860px){.cats span{border-radius:26px}.cats b{font-size:14.5px;margin-top:10px}}
-
 /* Barra que acompanha a rolagem */
-.catnav{position:sticky;top:0;z-index:10;margin:40px -8px 0;padding:0 8px;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:4px}
-@media (min-width:720px){.catnav{margin:64px 0 0;padding:0}}
+.catnav{position:sticky;top:0;z-index:10;margin:14px -8px 0;padding:0 8px;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:4px}
+@media (min-width:720px){.catnav{margin:18px 0 0;padding:0}}
 .nav-lupa{flex:none;width:44px;height:52px;border:0;background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer}
 .nav-lupa svg{width:21px;height:21px}
 .catnav-l{display:flex;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -464,18 +455,25 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;text-wrap:balance;marg
 @media (max-width:400px){.card h3{font-size:14px}.price .now{font-size:20px}}
 
 /* Em alta: o único bloco colorido de produtos, com o botão cheio */
-.section.alta{background:#fff2ea;border-radius:28px;padding:26px 12px 20px;margin-top:40px}
+.section.alta{background:#fff2ea;border-radius:28px;padding:26px 12px 20px;margin-top:10px}
 .alta .shelf{margin-inline:-12px;padding-inline:16px;scroll-padding-inline:16px}
 .alta .pic{background:#fff}
 .alta .go,.reel.rv .go{background:#d63d1c;color:#fff}
-@media (min-width:720px){.section.alta{padding:36px 32px 32px;margin-top:64px}.alta .shelf{margin-inline:0;padding-inline:0;scroll-padding-inline:0}}
-@media (min-width:1100px){.alta .shelf{grid-auto-columns:calc((100% - 100px)/6)}}
+@media (min-width:720px){.section.alta{padding:36px 32px 32px;margin-top:16px}.alta .shelf{margin-inline:0;padding-inline:0;scroll-padding-inline:0}}
+.alta .shelf{grid-auto-columns:66%;gap:14px}
+@media (min-width:520px){.alta .shelf{grid-auto-columns:42%}}
+@media (min-width:720px){.alta .shelf{grid-auto-columns:calc((100% - 40px)/3);gap:20px}}
+@media (min-width:1100px){.alta .shelf{grid-auto-columns:calc((100% - 72px)/4);gap:24px}}
+.alta .pic{border-radius:24px}
+.alta .card h3{font-size:16px}
+.alta .price .now{font-size:26px}
+.alta .go{height:48px;font-size:15.5px}
 .alta .section-head{margin-bottom:18px}
 .alta-copy{flex:1;min-width:0}
 .alta-copy p{margin:4px 0 0;font-size:14.5px;font-weight:500;line-height:1.4;color:#6d625b;text-wrap:balance}
 
 /* Resultados da busca: tomam o lugar do resto da página */
-.buscando .cats,.buscando .sai{display:none!important}
+.buscando .sai{display:none!important}
 .res-head{margin:28px 4px 18px;font-size:15px;font-weight:600;color:var(--ink-2)}
 .nenhum{margin-top:28px;padding:44px 20px;border-radius:24px;background:#f8f5f2;text-align:center;color:var(--ink-2)}
 .nenhum b{display:block;font-family:var(--display);font-size:21px;letter-spacing:-.02em;color:var(--ink);margin-bottom:4px}
@@ -509,10 +507,9 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;text-wrap:balance;marg
 .peek{margin-top:52px}
 @media (min-width:720px){.peek{margin-top:88px}}
 @media (hover:hover){
-  .card:hover .pic img,.cats a:hover img{transform:scale(1.04)}
+  .card:hover .pic img{transform:scale(1.04)}
   .card:hover .go{background:#d63d1c;color:#fff}
   .alta .card:hover .go{background:#b8330f}
-  .cats a:hover span{background:#f8e1d5}
   .catnav a:hover{color:var(--ink)}
   .see-all:hover{text-decoration-color:var(--ink)}
   .setas button:not(:disabled):hover,.filtros button:hover{border-color:var(--ink)}
@@ -552,19 +549,6 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;text-wrap:balance;marg
   </section>
   </div>
 
-  <section class="achar" id="achar" aria-labelledby="achar-titulo">
-    <div class="achar-top">
-      <h2 class="h" id="achar-titulo">O que seu gato precisa?</h2>
-      <form class="busca" role="search" id="busca-form">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
-        <input type="search" id="busca" placeholder="Ração, fonte, arranhador..." aria-label="Buscar produtos" autocomplete="off" enterkeyhint="search">
-        <button type="button" class="busca-x" id="busca-x" aria-label="Limpar a busca" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      </form>
-    </div>
-    <ul class="cats" id="cats"></ul>
-    <div id="resultados" hidden></div>
-  </section>
-
   <section class="section alta sai" id="em-alta" aria-labelledby="alta-titulo">
     <div class="section-head">
       <div class="alta-copy"><h2 id="alta-titulo">Em alta</h2><p>Os produtos que mais bombaram nos nossos vídeos.</p></div>
@@ -585,6 +569,18 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;text-wrap:balance;marg
     </div>
     <p class="ig-sub">Arraste para o lado e toque no produto para comprar.</p>
     <div class="reels-row" id="insta-shelf"></div>
+  </section>
+
+  <section class="achar" id="achar" aria-labelledby="achar-titulo">
+    <div class="achar-top">
+      <h2 class="h" id="achar-titulo">O que seu gato precisa?</h2>
+      <form class="busca" role="search" id="busca-form">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+        <input type="search" id="busca" placeholder="Ração, fonte, arranhador..." aria-label="Buscar produtos" autocomplete="off" enterkeyhint="search">
+        <button type="button" class="busca-x" id="busca-x" aria-label="Limpar a busca" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </form>
+    </div>
+    <div id="resultados" hidden></div>
   </section>
 
   <nav class="catnav sai" id="catnav" aria-label="Seções"><button type="button" class="nav-lupa" id="nav-lupa" aria-label="Buscar produtos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button><div class="catnav-l" id="catnav-l"></div></nav>
@@ -687,8 +683,6 @@ var SECOES_MENU = {
   higiene:    "Higiene",
   fofura:     "Fofuras"
 };
-// Foto de cada categoria no topo da página.
-var SECOES_FOTO = { saude:"p31", brinquedos:"p124", racao:"p95", bebedouros:"p111", casa:"p20", passeio:"p46", higiene:"p117", fofura:"p128" };
 // Outras palavras que também acham os produtos da categoria na busca.
 var SECOES_BUSCA = {
   saude: "remedio antipulga carrapato verme vitamina", brinquedos: "brincar brinquedo", racao: "comida alimento",
@@ -730,7 +724,11 @@ var EM_ALTA = [
   "https://s.shopee.com.br/3qNtVt0mlN",  // petisco anti bola de pelo
   "https://s.shopee.com.br/5qAigA8WII",  // bichinho saltitante
   "https://s.shopee.com.br/5frITr99dH",  // ninho de sofá
-  "https://s.shopee.com.br/AAJhq7s1VA"  // braços musculosos
+  "https://s.shopee.com.br/7pu2CAOo78",  // lagarto robô escalador
+  "https://s.shopee.com.br/20wQaWk0JS",  // mochila bolsa-colete
+  "https://s.shopee.com.br/AAJhq7s1VA",  // braços musculosos
+  "https://s.shopee.com.br/6fjpfhw8zm",  // ratinho com controle
+  "https://s.shopee.com.br/9APWIKfPJp"  // saco de dormir caverna
 ];
 
 // ===== Você viu no Instagram =====
@@ -1085,13 +1083,12 @@ PRODUTOS = PRODUTOS.filter(function (p) { return !p.esgotado; });
     if (!open) { sh.scrollLeft = 0; sh.closest("section").scrollIntoView({ block: "start" }); }
     sh._setas();
   });
-  var navHtml = "", secHtml = "", catHtml = "";
+  var navHtml = "", secHtml = "";
   var SETAS = "<div class=\"setas\" data-alvo=\"@\"><button type=\"button\" data-ir=\"-1\" aria-label=\"Voltar\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 6l-6 6 6 6\"/></svg></button><button type=\"button\" data-ir=\"1\" aria-label=\"Avançar\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 6l6 6-6 6\"/></svg></button></div>";
   Object.keys(SECOES).forEach(function (key) {
     var itens = PRODUTOS.filter(function (p) { return p.cat === key; });
     if (!itens.length) return;
     navHtml += '<a href="#sec-' + key + '" data-sec="sec-' + key + '">' + esc(SECOES_MENU[key] || SECOES[key]) + '</a>';
-    catHtml += '<li><a href="#sec-' + key + '"><span><img src="img/' + SECOES_FOTO[key] + '.jpg" alt="" width="640" height="640"></span><b>' + esc(SECOES_MENU[key] || SECOES[key]) + '</b></a></li>';
     secHtml += '<section class="section" id="sec-' + key + '" aria-labelledby="h-' + key + '">' +
       '<div class="section-head"><h2 id="h-' + key + '">' + esc(SECOES[key]) + '</h2>' +
       '<button type="button" class="see-all" data-shelf="shelf-' + key + '" data-n="' + itens.length + '" aria-expanded="false" aria-controls="shelf-' + key + '"><span>Ver todos (' + itens.length + ')</span>' + CHEV + '</button>' + SETAS.replace("@", "shelf-" + key) + '</div>' +
@@ -1101,7 +1098,6 @@ PRODUTOS = PRODUTOS.filter(function (p) { return !p.esgotado; });
       '<div class="shelf' + (itens.length > 20 ? ' duas' : '') + '" id="shelf-' + key + '">' + itens.map(function (p) { return card(p); }).join("") + '</div></section>';
   });
   // "Cupons" fica no fim da barra, para chegar nos cupons de qualquer lugar da página
-  document.getElementById("cats").innerHTML = catHtml;
   var navL = document.getElementById("catnav-l");
   navL.innerHTML = navHtml + '<a href="#cupons" data-sec="cupons" class="cupons">Cupons</a>'; wrap.innerHTML = secHtml;
   ligaSetas();
